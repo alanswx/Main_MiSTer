@@ -1236,7 +1236,8 @@ void SetUARTMode(int mode)
 	uint32_t baud = GetUARTbaud(mode);
 
 	spi_uio_cmd_cont(UIO_SET_UART);
-	spi_w((mode == 4 || mode == 5) ? 1 : mode);
+	// Modem, UDP and FujiNet are plain serial connections to the core
+	spi_w((mode == 4 || mode == 5 || mode == 8) ? 1 : mode);
 	spi_w(baud);
 	spi_w(baud >> 16);
 	DisableIO();
